@@ -32,7 +32,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "Downloading ${asset}..."
+echo "SystemAudioInputDevice ${command}..."
 curl -fsSL "$url" -o "$tmpdir/$asset"
 
 if ! command -v unzip >/dev/null 2>&1; then
@@ -43,8 +43,5 @@ fi
 unzip -q "$tmpdir/$asset" -d "$tmpdir"
 
 chmod +x "$tmpdir/${bin_name}"
-
-echo "Downloaded binary to ${tmpdir}"
-echo "It will be removed after this script exits."
 
 "$tmpdir/${bin_name}" "$command"
