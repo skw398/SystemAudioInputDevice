@@ -23,8 +23,8 @@ case "$(uname -s)" in
     ;;
 esac
 
-asset="${bin_name}-${version}.zip"
-url="https://github.com/${repo}/releases/download/${version}/${asset}"
+asset="${bin_name}-v${version}.zip"
+url="https://github.com/${repo}/releases/download/v${version}/${asset}"
 
 tmpdir="$(mktemp -d)"
 cleanup() {
